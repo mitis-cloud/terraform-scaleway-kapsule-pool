@@ -179,8 +179,25 @@ variable "upgrade_policy" {
     max_surge       = optional(number)
     max_unavailable = optional(number)
   })
-  description = "Rolling upgrade behaviour for the pool."
+  description = <<-EOT
+    Rolling upgrade behaviour for the pool.
+
+    Leave both null to inherit Scaleway's defaults. `max_unavailable` must be at
+    least 1 when set: the API rejects 0 with `upgrade_policy.max_unavailable does
+    not respect constraint, value must be between 1 and 20`, which is easy to trip
+    when reaching for "never take a node out of service".
+  EOT
   default     = {}
+
+  validation {
+    condition     = var.upgrade_policy.max_unavailable == null ? true : var.upgrade_policy.max_unavailable >= 1 && var.upgrade_policy.max_unavailable <= 20
+    error_message = "upgrade_policy.max_unavailable must be between 1 and 20 when set. Leave it null to inherit Scaleway's default."
+  }
+
+  validation {
+    condition     = var.upgrade_policy.max_surge == null ? true : var.upgrade_policy.max_surge >= 0 && var.upgrade_policy.max_surge <= 20
+    error_message = "upgrade_policy.max_surge must be between 0 and 20 when set."
+  }
 }
 
 variable "wait_for_pool_ready" {
