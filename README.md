@@ -1,3 +1,10 @@
+<a href="https://mitis.dev/en/open-source/#terraform">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.png">
+    <img src="docs/assets/banner-light.png" width="100%" alt="mitis — Kapsule node pool.">
+  </picture>
+</a>
+
 # terraform-scaleway-kapsule-pool
 
 Creates a node pool for a Scaleway Kubernetes Kapsule cluster.
